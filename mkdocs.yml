@@ -1,0 +1,88 @@
+site_name: Qwen2.5 QLoRA tiếng Việt
+site_description: "Nhật ký thực hành: fine-tune Qwen2.5-1.5B bằng QLoRA trên RTX 2080 Ti"
+site_author: Duy Lam
+repo_url: https://github.com/lmtndy/qwen-qlora-vietnamese
+repo_name: lmtndy/qwen-qlora-vietnamese
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: vi
+  font:
+    text: Be Vietnam Pro
+    code: JetBrains Mono
+  icon:
+    logo: material/tune-variant
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Chuyển sang nền tối
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Chuyển sang nền sáng
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - assets/project.css
+extra_javascript:
+  - assets/demo.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  omitted_files: info
+  absolute_links: info
+  unrecognized_links: info
+  anchors: info
+  links:
+    not_found: info
+    anchors: info
+
+nav:
+  - Tổng quan: index.md
+  - Demo: demo.md
+  - Công nghệ đã dùng: cong-nghe.md
+  - Thực hành:
+      - 1 · Sinh dữ liệu: thuc-hanh/01-du-lieu.md
+      - 2 · Train QLoRA: thuc-hanh/02-train-qlora.md
+      - 3 · Suy luận với adapter: thuc-hanh/03-infer.md
+  - Sự cố & bài học: su-co.md
+  - Việc tiếp theo (v2): tiep-theo.md

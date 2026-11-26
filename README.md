@@ -63,6 +63,8 @@ pip install -r requirements.txt
 python -m src.gen_data    # 1) generate data/train.jsonl, data/val.jsonl
 python -m src.train       # 2) QLoRA fine-tune → adapter/
 python -m src.infer       # 3) classify sample reviews with base model + adapter
+uvicorn src.serve:app --host 127.0.0.1 --port 8001   # 4) API for the demo page
+bash docs.sh              # project site + demo page → http://localhost:8102/demo/
 ```
 
 Hyperparameters, labels and the instruction prompt are in `src/config.py`.
@@ -74,7 +76,9 @@ Hyperparameters, labels and the instruction prompt are in `src/config.py`.
 │   ├── config.py      # model, labels, LoRA + training hyperparameters
 │   ├── gen_data.py    # synthetic dataset generator
 │   ├── train.py       # QLoRA fine-tuning → adapter/
-│   └── infer.py       # load base model + adapter, classify examples
+│   ├── infer.py       # load base model + adapter, classify examples
+│   └── serve.py       # FastAPI: POST /classify → label + probability of each label
+├── docs/ · mkdocs.yml · docs.sh   # project site: practice log + live demo page
 └── NOTES.vi.md        # personal learning notes (Vietnamese)
 ```
 
@@ -85,4 +89,5 @@ real-world accuracy.
 
 - [ ] Compute the loss on the answer only (prompt/completion data) and evaluate on a real, human-labeled Vietnamese review dataset with precision / recall / F1, against TF-IDF + logistic regression and zero-shot baselines on the same split
 - [ ] Retarget to content moderation (toxic / normal) with real data
-- [ ] Merge the adapter into the base model and serve it behind an API
+- [x] Serve the model behind an API for the demo page (`src/serve.py`; adapter loaded on top of the 4-bit base, not merged)
+- [ ] Merge the adapter into the base model for faster serving

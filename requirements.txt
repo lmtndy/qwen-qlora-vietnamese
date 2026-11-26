@@ -5,3 +5,5 @@ trl
 bitsandbytes
 accelerate
 datasets
+fastapi
+uvicorn[standard]

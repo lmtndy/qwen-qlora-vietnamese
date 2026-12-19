@@ -4,7 +4,7 @@ Fine-tune một LLM nhỏ (Qwen2.5-1.5B) bằng **QLoRA (4-bit)** cho task **ph�
 Cùng cơ chế này → đổi nhãn + dữ liệu là thành **moderation** (độc hại/bình thường).
 
 ## Ý tưởng
-- **LoRA**: đóng băng model gốc, chỉ "cắm" ma trận nhỏ (low-rank) vào lớp attention → train ~1% tham số, lưu adapter vài MB.
+- **LoRA**: đóng băng model gốc, chỉ "cắm" ma trận nhỏ (low-rank) vào lớp attention → train ~0.28% tham số (4,358,144), lưu adapter vài MB.
 - **QLoRA**: + nén model gốc xuống **4-bit (NF4)** → fine-tune model 1–7B vừa GPU 11GB (RTX 2080 Ti).
 
 ## Cấu trúc

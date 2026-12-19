@@ -22,6 +22,12 @@ def build_text(tokenizer, example):
     return {"text": tokenizer.apply_chat_template(messages, tokenize=False)}
 
 
+def trainable_summary(model):
+    """Đếm tham số thật của model đã gắn LoRA. PEFT tự bù cho trọng số 4-bit (2 tham số nằm chung 1 byte)."""
+    trainable, total = model.get_nb_trainable_parameters()
+    return f"LoRA train {trainable:,} / {total:,} tham số ({100 * trainable / total:.2f}%)"
+
+
 def main():
     print(f"[1/5] Tải tokenizer + model 4-bit (NF4): {config.MODEL_ID}")
     tok = AutoTokenizer.from_pretrained(config.MODEL_ID)
@@ -48,7 +54,7 @@ def main():
     })
     ds = ds.map(lambda e: build_text(tok, e))
 
-    print("[3/5] Cấu hình LoRA (chỉ train ~1% tham số)")
+    print("[3/5] Cấu hình LoRA")
     lora = LoraConfig(
         r=config.LORA_R, lora_alpha=config.LORA_ALPHA, lora_dropout=config.LORA_DROPOUT,
         target_modules=config.LORA_TARGETS, task_type="CAUSAL_LM", bias="none",
@@ -69,6 +75,7 @@ def main():
         model=model, args=args, train_dataset=ds["train"],
         peft_config=lora, processing_class=tok,
     )
+    print("      " + trainable_summary(trainer.model))   # SFTTrainer đã gắn LoRA vào model
     trainer.train()
 
     print("[5/5] Lưu LoRA adapter")
